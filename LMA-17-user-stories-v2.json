@@ -1,0 +1,264 @@
+STATUS: done
+CHANGES: Created updated LMA-17 user stories decomposition based on actual project state. Original decomposition assumed localStorage migration, but project already has file-based storage implemented. New stories focus on completing packaging, auto-update, testing, and verification.
+TESTS: N/A (documentation phase only)
+NOTES:
+- Repository: ~/Dropbox/Dev/aipc-ktv
+- Branch: patlabor/lma-17
+- Project already has: file-based storage, electron-updater, electron-builder config
+- Task description mentions "Yjs in-memory" but project never used Yjs
+- New stories focus on: fixing tests, building installers, testing auto-update, documentation
+
+STORIES_JSON: [
+  {
+    "id": "1.0",
+    "title": "Fix Failing Tests in Dual-Screen Architecture",
+    "priority": "High",
+    "dependency": "None",
+    "description": "Fix the 31 failing tests related to dual-screen window architecture, IPC handlers, and parameter validation.",
+    "acceptanceCriteria": [
+      "All test files pass without errors",
+      "story-4-dual-screen-architecture.test.ts passes all tests",
+      "IPC handler mocks work correctly",
+      "Parameter validation tests pass",
+      "Window management tests pass",
+      "Tests for dual window creation pass",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "2.0",
+    "title": "Verify Storage Service Tests",
+    "priority": "Medium",
+    "dependency": "1.0",
+    "description": "Ensure all storage service tests pass and cover the file-based storage functionality.",
+    "acceptanceCriteria": [
+      "story-1-storage-service.test.ts passes all tests",
+      "story-3-playlist-storage.test.ts passes all tests",
+      "story-4-queue-storage.test.ts passes all tests",
+      "story-14-storage-migration.test.ts passes all tests",
+      "Storage operations work correctly in tests",
+      "Error handling is tested",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "3.0",
+    "title": "Verify Auto-Update Tests",
+    "priority": "Medium",
+    "dependency": "1.0",
+    "description": "Ensure auto-update functionality tests pass correctly.",
+    "acceptanceCriteria": [
+      "story-11-auto-update-functionality.test.ts passes all tests",
+      "Update check handlers work correctly",
+      "Download progress handlers work correctly",
+      "Quit and install handlers work correctly",
+      "Error scenarios are tested",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "4.0",
+    "title": "Verify Windows Packaging Configuration",
+    "priority": "High",
+    "dependency": "None",
+    "description": "Verify Windows packaging configuration in electron-builder.yml is correct for .exe build with NSIS installer.",
+    "acceptanceCriteria": [
+      "electron-builder.yml has correct Windows icon path",
+      "NSIS target configured with x64 and ia32 architectures",
+      "NSIS options: oneClick, allowToChangeInstallationDirectory, createDesktopShortcut, createStartMenuShortcut",
+      "Icon.ico exists in build/icons/",
+      "ArtifactName format is consistent",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "5.0",
+    "title": "Verify Mac Packaging Configuration",
+    "priority": "High",
+    "dependency": "None",
+    "description": "Verify Mac packaging configuration in electron-builder.yml is correct for .dmg build.",
+    "acceptanceCriteria": [
+      "electron-builder.yml has correct macOS category",
+      "appId is com.aipc.ktv",
+      "DMG target configured with x64 and arm64 architectures",
+      "Icon.icns exists in build/icons/",
+      "Identity is null (for unsigned builds)",
+      "ArtifactName format is consistent",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "6.0",
+    "title": "Build and Test Mac DMG Package",
+    "priority": "High",
+    "dependency": "5.0",
+    "description": "Build the macOS .dmg package and test that it works correctly.",
+    "acceptanceCriteria": [
+      "npm run dist:mac completes successfully",
+      ".dmg file created in release/1.0.0/ directory",
+      ".dmg can be opened without errors",
+      "App can be installed from .dmg",
+      "App launches after installation",
+      "App icon displays correctly",
+      "File-based storage works in packaged app",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "7.0",
+    "title": "Document Windows Build Requirements",
+    "priority": "Medium",
+    "dependency": "4.0",
+    "description": "Document Windows build requirements since actual .exe build requires Windows environment.",
+    "acceptanceCriteria": [
+      "Windows build requirements documented in BUILD.md or docs/PACKAGING.md",
+      "Document need for Windows machine or Windows VM",
+      "Document Wine as optional cross-platform build option",
+      "Document manual testing steps for Windows",
+      "Document code signing requirements (if any)",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "8.0",
+    "title": "Test Auto-Update in Development Mode",
+    "priority": "Medium",
+    "dependency": "3.0",
+    "description": "Test auto-update functionality in development mode to verify error handling when app is not packaged.",
+    "acceptanceCriteria": [
+      "Update check returns appropriate error in development",
+      "Error message clearly states update only works in packaged app",
+      "Update UI handles error gracefully",
+      "No crashes when checking for updates in dev mode",
+      "Update state management works correctly",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "9.0",
+    "title": "Configure Auto-Update for GitHub Releases",
+    "priority": "High",
+    "dependency": "None",
+    "description": "Configure electron-builder.yml publish field to support GitHub releases for auto-updates.",
+    "acceptanceCriteria": [
+      "electron-builder.yml publish field configured for GitHub provider",
+      "Or document that publish is null for development",
+      "Update check works correctly with GitHub releases",
+      "Version comparison logic works correctly",
+      "Release notes are accessible",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "10.0",
+    "title": "Update README with Packaging and Auto-Update Info",
+    "priority": "Medium",
+    "dependency": "All stories",
+    "description": "Update README.md to include packaging and auto-update information.",
+    "acceptanceCriteria": [
+      "README.md includes build instructions for Mac and Windows",
+      "README.md documents auto-update mechanism",
+      "README.md explains file-based storage",
+      "README.md includes installation instructions",
+      "README.md documents GitHub releases for auto-updates",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "11.0",
+    "title": "Create or Update PACKAGING.md Documentation",
+    "priority": "Medium",
+    "dependency": "4.0, 5.0, 6.0, 7.0",
+    "description": "Create detailed PACKAGING.md documentation with packaging guide for all platforms.",
+    "acceptanceCriteria": [
+      "docs/PACKAGING.md created or updated",
+      "Detailed Mac packaging guide included",
+      "Detailed Windows packaging guide included",
+      "Code signing requirements documented",
+      "GitHub releases setup documented",
+      "Troubleshooting section included",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "12.0",
+    "title": "Verify File-Based Storage in Packaged App",
+    "priority": "High",
+    "dependency": "6.0",
+    "description": "Test that file-based storage works correctly in the packaged Mac app.",
+    "acceptanceCriteria": [
+      "Playlists persist across app restarts in packaged app",
+      "Queue persistence works correctly (if enabled)",
+      "Storage service correctly uses userData directory",
+      "Storage errors are handled gracefully",
+      "No file permission errors",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "13.0",
+    "title": "Create E2E Test for Packaged App",
+    "priority": "Low",
+    "dependency": "6.0, 12.0",
+    "description": "Create end-to-end tests for the packaged app functionality.",
+    "acceptanceCriteria": [
+      "E2E test file created for packaged app",
+      "App initialization tested in packaged environment",
+      "Storage operations tested in packaged app",
+      "Basic functionality verified (search, queue, playlists)",
+      "Tests can be run against packaged app",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "14.0",
+    "title": "Update PATLABOR_SPEC.md",
+    "priority": "Medium",
+    "dependency": "All stories",
+    "description": "Update PATLABOR_SPEC.md to reflect current state of packaging and auto-update implementation.",
+    "acceptanceCriteria": [
+      "PATLABOR_SPEC.md updated with packaging status",
+      "File-based storage section reflects implementation",
+      "Auto-update section reflects current configuration",
+      "Architecture diagram updated if needed",
+      "Success criteria reflect completed features",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "15.0",
+    "title": "Final Integration Testing - Mac",
+    "priority": "High",
+    "dependency": "All previous stories",
+    "description": "Perform comprehensive integration testing on Mac to ensure all features work together.",
+    "acceptanceCriteria": [
+      "All unit tests pass",
+      "All integration tests pass",
+      "Mac .dmg builds successfully",
+      "App launches without errors",
+      "Dual-screen functionality works",
+      "YouTube search and playback work",
+      "Playlist save/load work correctly",
+      "File-based storage operations work",
+      "Auto-update check returns correct response",
+      "No console errors or warnings",
+      "Typecheck passes"
+    ]
+  },
+  {
+    "id": "16.0",
+    "title": "Prepare Release Notes for v1.0.0",
+    "priority": "Medium",
+    "dependency": "15.0",
+    "description": "Prepare release notes for the v1.0.0 release with installation instructions.",
+    "acceptanceCriteria": [
+      "Release notes document created",
+      "Features listed clearly",
+      "Installation instructions included",
+      "Known issues documented (if any)",
+      "File-based storage explained",
+      "Auto-update mechanism explained",
+      "Typecheck passes"
+    ]
+  }
+]
